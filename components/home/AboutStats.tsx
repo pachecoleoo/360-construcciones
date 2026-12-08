@@ -5,9 +5,9 @@ import { useLanguage } from "@/context/LanguageContext";
 
 const STATS = [
   { value: 90000, labelEs: "m² en ejecución", labelEn: "m² under construction" },
-  { value: 200000, qualifierEs: "Más de", qualifierEn: "More than", labelEs: "m² proyectados", labelEn: "m² projected" },
+  { value: 200000, labelEs: "m² proyectados", labelEn: "m² projected" },
   { value: 12, labelEs: "Obras en ejecución", labelEn: "Ongoing projects" },
-  { value: 400, qualifierEs: "Más de", qualifierEn: "More than", labelEs: "Empleados", labelEn: "Employees" },
+  { value: 400, qualifierEs: "", qualifierEn: "", labelEs: "Empleados", labelEn: "Employees" },
 ] as const;
 
 export default function AboutStats() {
@@ -49,9 +49,9 @@ export default function AboutStats() {
         <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8 lg:mt-20 lg:grid-cols-4 lg:gap-x-6 ">
           {STATS.map((item) => (
             <StatBlock
-              key={item.label}
+              key={item.labelEs}
               value={item.value}
-              qualifier={language === "es" ? ("qualifierEs" in item ? item.qualifierEs : undefined) : ("qualifierEn" in item ? item.qualifierEn : undefined)}
+              prefix={"+"}
               label={language === "es" ? item.labelEs : item.labelEn}
             />
           ))}
@@ -63,11 +63,11 @@ export default function AboutStats() {
 
 function StatBlock({
   value,
-  qualifier,
+  prefix,
   label,
 }: {
   value: number;
-  qualifier?: string;
+  prefix?: string;
   label: string;
 }) {
   return (
@@ -88,8 +88,7 @@ function StatBlock({
           sm:text-[52px] md:text-[58px] lg:text-[49px] xl:text-[58px]
         "
       >
-        {qualifier && <span className="mb-1 block text-[13px] font-body font-medium uppercase tracking-[0.03em] sm:text-[15px]">{qualifier}</span>}
-        <Counter to={value} />
+        <Counter to={value} prefix={prefix} />
       </div>
 
       <p
