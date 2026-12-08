@@ -458,6 +458,9 @@ export default function ContactFormSection() {
                   >
                     WhatsApp
                   </p>
+                  <p className="mt-1 font-body text-[13px] tracking-[0.02em] text-[#062a47]/75 transition-colors group-hover:text-white/80 sm:text-[14px]">
+                    +54 9 299 621-1266
+                  </p>
                 </div>
 
                 <div
