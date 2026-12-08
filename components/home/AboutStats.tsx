@@ -3,27 +3,12 @@
 import Counter from "./Contador";
 import { useLanguage } from "@/context/LanguageContext";
 
-const STATS: Array<{ value: number; prefix?: string; suffix?: string; label: string }> = [
-  {
-    value: 250,
-    prefix: "+",
-    label: "Empleados",
-  },
-  {
-    value: 204000,
-    prefix: "+",
-    label: "M² Proyectados ",
-  },
-  {
-    value: 90534,
-    prefix: "+",
-    label: "M² en proceso",
-  },
-  {
-    value: 18,
-    label: "Obras terminadas",
-  },
-];
+const STATS = [
+  { value: 90000, labelEs: "m² en ejecución", labelEn: "m² under construction" },
+  { value: 200000, qualifierEs: "Más de", qualifierEn: "More than", labelEs: "m² proyectados", labelEn: "m² projected" },
+  { value: 12, labelEs: "Obras en ejecución", labelEn: "Ongoing projects" },
+  { value: 400, qualifierEs: "Más de", qualifierEn: "More than", labelEs: "Empleados", labelEn: "Employees" },
+] as const;
 
 export default function AboutStats() {
   const { language, t } = useLanguage();
@@ -66,9 +51,8 @@ export default function AboutStats() {
             <StatBlock
               key={item.label}
               value={item.value}
-              prefix={item.prefix}
-              suffix={item.suffix}
-              label={t(item.label)}
+              qualifier={language === "es" ? ("qualifierEs" in item ? item.qualifierEs : undefined) : ("qualifierEn" in item ? item.qualifierEn : undefined)}
+              label={language === "es" ? item.labelEs : item.labelEn}
             />
           ))}
         </div>
@@ -79,13 +63,11 @@ export default function AboutStats() {
 
 function StatBlock({
   value,
-  prefix,
-  suffix,
+  qualifier,
   label,
 }: {
   value: number;
-  prefix?: string;
-  suffix?: string;
+  qualifier?: string;
   label: string;
 }) {
   return (
@@ -97,7 +79,7 @@ function StatBlock({
         lg:py-0
       "
     >
-      {/* El número toma solo su ancho: la etiqueta nunca se superpone. */}
+      {/* Indicador en formato compacto, con calificadores de cifra separados. */}
       <div
         className="
           shrink-0 whitespace-nowrap font-heading font-black leading-none
@@ -106,7 +88,8 @@ function StatBlock({
           sm:text-[52px] md:text-[58px] lg:text-[49px] xl:text-[58px]
         "
       >
-        <Counter to={value} prefix={prefix} suffix={suffix} />
+        {qualifier && <span className="mb-1 block text-[13px] font-body font-medium uppercase tracking-[0.03em] sm:text-[15px]">{qualifier}</span>}
+        <Counter to={value} />
       </div>
 
       <p
