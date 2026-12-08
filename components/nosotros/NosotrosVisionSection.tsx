@@ -81,7 +81,7 @@ export default function NosotrosVisionSection() {
                 02
               </div>
 
-              <h2 className="ios-safe-title relative z-10 mt-4 font-heading font-black uppercase text-5xl md:text-6xl leading-[1.05]">
+              <h2 style={{ lineHeight: 0.92 }} className="ios-safe-title relative z-10 mt-4 font-heading font-black uppercase text-5xl md:text-6xl">
                 {t("Visión")}
               </h2>
 
