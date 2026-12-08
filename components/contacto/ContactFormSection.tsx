@@ -308,8 +308,9 @@ export default function ContactFormSection() {
 
             <div className="overflow-visible">
               <h2
+                style={{ lineHeight: 0.92 }}
                 className={cx(
-                  "ios-safe-title mt-4 font-heading text-[42px] font-black uppercase leading-[1.08] tracking-[0.01em] text-[#062a47] sm:text-[56px] md:text-[74px] lg:text-[88px]",
+                  "ios-safe-title mt-4 font-heading text-[42px] font-black uppercase tracking-[0.01em] text-[#062a47] sm:text-[56px] md:text-[74px] lg:text-[88px]",
                   "transition-all duration-700 delay-100 ease-out",
                   visible
                     ? "translate-y-0 opacity-100"
@@ -456,6 +457,9 @@ export default function ContactFormSection() {
         "
                   >
                     WhatsApp
+                  </p>
+                  <p className="mt-1 font-body text-[13px] tracking-[0.02em] text-[#062a47]/75 transition-colors group-hover:text-white/80 sm:text-[14px]">
+                    +54 9 299 621-1266
                   </p>
                 </div>
 

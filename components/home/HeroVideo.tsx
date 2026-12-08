@@ -1,9 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import { BrandButtonC } from "../ui/BrandButtonC";
-import { button } from "motion/react-client";
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 export default function HeroVideo() {
   const scrollNext = () => {
     document
@@ -65,23 +63,16 @@ export default function HeroVideo() {
 
       <div className="absolute inset-0 bg-black/40" />
 
-      <div className="relative z-10 flex h-full items-center justify-center px-6">
-        <div className="text-center">
-          {/* LOGO + BOTONES COMPARTEN ANCHO */}
-          <div className="mx-auto w-[320px] md:w-[320px]">
-            {/* LOGO */}
-            <div className="logo-reveal">
-              <Image
-                src="/brand/logoBlanco.png"
-                alt="360 Construcciones"
-                width={900}
-                height={220}
-                priority
-                className="h-auto w-full"
-              />
-            </div>
-          </div>
-        </div>
+      {/* Logo original fijo dentro del hero: se desplaza con la sección. */}
+      <div className="pointer-events-none absolute left-4 top-4 z-20 w-14 sm:left-6 md:left-8 md:top-6 md:w-20">
+        <Image
+          src="/brand/360blanco2.png"
+          alt="360 Construcciones"
+          width={80}
+          height={80}
+          priority
+          className="h-auto w-full object-contain"
+        />
       </div>
       <button
         onClick={scrollNext}

@@ -65,7 +65,7 @@ export default function NosotrosMisionSection() {
                   03
                 </div>
                 <div className="relative z-10 max-w-3xl">
-                  <h2 className="ios-safe-title mt-4 font-heading font-black uppercase text-5xl leading-[1.05] text-[#002B49] md:text-6xl">
+                  <h2 style={{ lineHeight: 0.92 }} className="ios-safe-title mt-4 font-heading font-black uppercase text-5xl text-[#002B49] md:text-6xl">
                     {t("Misión")}
                   </h2>
 

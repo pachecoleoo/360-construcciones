@@ -46,6 +46,10 @@ export default function ProjectHero({
 }: ProjectHeroProps) {
   const { ref, visible } = useInViewOnce<HTMLElement>();
   const { t } = useLanguage();
+  const translatedTitle = t(title).trim();
+  const titleParts = translatedTitle.match(/^(.*?)\s*(\d+)$/);
+  const street = titleParts ? titleParts[1].trim() : translatedTitle;
+  const number = titleParts ? titleParts[2] : "";
 
   return (
     <section
@@ -90,16 +94,18 @@ export default function ProjectHero({
             {/* TÍTULO */}
             <div className="mt-3 ios-safe-title-reveal">
               <h1
+                style={{ lineHeight: 1.16, paddingBlock: "0.16em" }}
                 className={cx(
-                  "ios-safe-title text-[44px] leading-[1.08] tracking-tight text-white sm:text-[62px] md:text-[82px] lg:text-[96px]",
-                  "font-heading font-black uppercase",
+                  "ios-safe-title text-[44px] tracking-normal text-white sm:text-[62px] md:text-[82px] lg:text-[96px]",
+                  "uppercase",
                   "transition-all duration-700 delay-100 ease-[cubic-bezier(0.22,1,0.36,1)]",
                   visible
                     ? "translate-y-0 opacity-100"
                     : "translate-y-[110%] opacity-0",
                 )}
               >
-                {t(title)}
+                <span className="font-heading font-black tracking-[-0.04em]">{street}</span>
+                {number && <span className="font-body font-normal tracking-[-0.065em]">{number}</span>}
               </h1>
             </div>
 

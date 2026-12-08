@@ -70,7 +70,7 @@ export default function HeroBackground({
   subtitle,
   imageSrc,
   align = "left",
-  compactTitle = false,
+  compactTitle = true,
 }: HeroBackgroundProps) {
   const { t } = useLanguage();
   const titleNodes = renderHighlightedText(

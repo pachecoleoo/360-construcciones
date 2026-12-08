@@ -3,27 +3,12 @@
 import Counter from "./Contador";
 import { useLanguage } from "@/context/LanguageContext";
 
-const STATS: Array<{ value: number; prefix?: string; suffix?: string; label: string }> = [
-  {
-    value: 250,
-    prefix: "+",
-    label: "Empleados",
-  },
-  {
-    value: 204000,
-    prefix: "+",
-    label: "M² Proyectados ",
-  },
-  {
-    value: 90534,
-    prefix: "+",
-    label: "M² en proceso",
-  },
-  {
-    value: 18,
-    label: "Obras terminadas",
-  },
-];
+const STATS = [
+  { value: 90000, labelEs: "m² en ejecución", labelEn: "m² under construction" },
+  { value: 200000, labelEs: "m² proyectados", labelEn: "m² projected" },
+  { value: 12, labelEs: "Obras en ejecución", labelEn: "Ongoing projects" },
+  { value: 400, labelEs: "Empleados", labelEn: "Employees" },
+] as const;
 
 export default function AboutStats() {
   const { language, t } = useLanguage();
@@ -49,7 +34,7 @@ export default function AboutStats() {
             {t("Indicadores")}
           </p>
 
-          <h2 className="ios-safe-title mx-auto mt-3 max-w-[1200px] font-heading text-[34px] font-black uppercase tracking-[0.01em] text-[#062a47] sm:text-[48px] md:text-[64px] lg:text-[72px] xl:text-[80px] text-center">
+          <h2 style={{ lineHeight: 0.92 }} className="ios-safe-title mx-auto mt-3 max-w-[1200px] font-heading text-[34px] font-black uppercase tracking-[0.01em] text-[#062a47] sm:text-[48px] md:text-[64px] lg:text-[72px] xl:text-[80px] text-center">
             {t("Trayectoria que nos respalda en cada proyecto")}
           </h2>
 
@@ -64,11 +49,10 @@ export default function AboutStats() {
         <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8 lg:mt-20 lg:grid-cols-4 lg:gap-x-6 ">
           {STATS.map((item) => (
             <StatBlock
-              key={item.label}
+              key={item.labelEs}
               value={item.value}
-              prefix={item.prefix}
-              suffix={item.suffix}
-              label={t(item.label)}
+              prefix={"+"}
+              label={language === "es" ? item.labelEs : item.labelEn}
             />
           ))}
         </div>
@@ -80,12 +64,10 @@ export default function AboutStats() {
 function StatBlock({
   value,
   prefix,
-  suffix,
   label,
 }: {
   value: number;
   prefix?: string;
-  suffix?: string;
   label: string;
 }) {
   return (
@@ -97,7 +79,7 @@ function StatBlock({
         lg:py-0
       "
     >
-      {/* El número toma solo su ancho: la etiqueta nunca se superpone. */}
+      {/* Indicador con prefijo + y diseño adaptable. */}
       <div
         className="
           shrink-0 whitespace-nowrap font-heading font-black leading-none
@@ -106,7 +88,7 @@ function StatBlock({
           sm:text-[52px] md:text-[58px] lg:text-[49px] xl:text-[58px]
         "
       >
-        <Counter to={value} prefix={prefix} suffix={suffix} />
+        <Counter to={value} prefix={prefix} />
       </div>
 
       <p

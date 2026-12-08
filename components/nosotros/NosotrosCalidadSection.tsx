@@ -60,7 +60,7 @@ export default function NosotrosCalidadSection() {
                 ? "Sistema de gestión de la calidad"
                 : "Quality management system"}
             </p>
-            <h2 className="ios-safe-title mt-4 max-w-[720px] font-heading text-[48px] font-black uppercase leading-[0.98] tracking-[0.01em] text-[#002B49] md:text-6xl">
+            <h2 style={{ lineHeight: 0.92 }} className="ios-safe-title mt-4 max-w-[720px] font-heading text-[48px] font-black uppercase tracking-[0.01em] text-[#002B49] md:text-6xl">
               {es
                 ? "Seguimos construyendo calidad"
                 : "Continuing to build quality"}

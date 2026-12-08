@@ -31,13 +31,14 @@ export default function HeroImage() {
       <div className="relative z-10 flex h-full items-center justify-center px-0 md:px-6">
         <div className="max-w-2xl text-center">
           <h1
+            style={{ lineHeight: 0.92 }}
             className="
             hero-title
+              ios-safe-title
               font-extra
               text-[52px]
               font-black
               uppercase
-              leading-[1.05]
               tracking-[0.02em]
               text-white
               [text-shadow:0_3px_8px_rgba(0,0,0,0.95),0_12px_38px_rgba(0,0,0,0.8)]

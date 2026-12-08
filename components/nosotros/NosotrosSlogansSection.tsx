@@ -81,10 +81,11 @@ export default function NosotrosSlogansSection() {
               {/* TÍTULO */}
               <div className="overflow-visible">
                 <h2
+                  style={{ lineHeight: 0.92 }}
                   className={cx(
                     "ios-safe-title mt-2 max-w-[950px]",
                     "text-[36px] md:text-[54px] lg:text-[64px]",
-                    "leading-[1.14] tracking-tight",
+                    "tracking-tight",
                     "text-[#062a47]",
                     "font-heading font-black uppercase",
                     "transition-all duration-700 delay-100 ease-out",

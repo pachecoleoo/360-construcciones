@@ -27,7 +27,7 @@ export const PROJECTS: ProyectoUnified[] = [
   },
   {
     id: "d3",
-    status: "desarrollado",
+    status: "ejecucion",
     title: " MENDOZA 331 ",
     location: "Neuquén, Mendoza 331",
     year: "2022",
@@ -38,7 +38,7 @@ export const PROJECTS: ProyectoUnified[] = [
   },
   {
     id: "d4",
-    status: "desarrollado",
+    status: "ejecucion",
     title: " CORDOBA 434",
     location: "Neuquén, Córdoba 434",
     year: "2022",
