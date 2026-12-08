@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { BrandButtonC } from "../ui/BrandButtonC";
 import { button } from "motion/react-client";
 import { useEffect, useRef } from "react";
@@ -65,24 +64,7 @@ export default function HeroVideo() {
 
       <div className="absolute inset-0 bg-black/40" />
 
-      <div className="relative z-10 flex h-full items-center justify-center px-6">
-        <div className="text-center">
-          {/* LOGO + BOTONES COMPARTEN ANCHO */}
-          <div className="mx-auto w-[320px] md:w-[320px]">
-            {/* LOGO */}
-            <div className="logo-reveal">
-              <Image
-                src="/brand/logoBlanco.png"
-                alt="360 Construcciones"
-                width={900}
-                height={220}
-                priority
-                className="h-auto w-full"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* La marca se muestra en el encabezado global, sin logo central. */}
       <button
         onClick={scrollNext}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center text-white/70 hover:text-white transition animate-bounce z-20"
