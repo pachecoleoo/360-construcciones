@@ -130,7 +130,7 @@ export default function Footer() {
                                    underline decoration-white/0 hover:decoration-white/40 focus-visible:decoration-white/40
                                    underline-offset-4 transition"
                     >
-                      +54 299 621 1266
+                      +54 9 299 621-1266
                     </a>
                   }
                 />
