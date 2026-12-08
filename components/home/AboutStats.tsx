@@ -49,7 +49,7 @@ export default function AboutStats() {
             {t("Indicadores")}
           </p>
 
-          <h2 className="ios-safe-title mx-auto mt-3 max-w-[1200px] font-heading text-[34px] font-black uppercase tracking-[0.01em] text-[#062a47] sm:text-[48px] md:text-[64px] lg:text-[72px] xl:text-[80px] text-center">
+          <h2 style={{ lineHeight: 0.92 }} className="ios-safe-title mx-auto mt-3 max-w-[1200px] font-heading text-[34px] font-black uppercase tracking-[0.01em] text-[#062a47] sm:text-[48px] md:text-[64px] lg:text-[72px] xl:text-[80px] text-center">
             {t("Trayectoria que nos respalda en cada proyecto")}
           </h2>
 
