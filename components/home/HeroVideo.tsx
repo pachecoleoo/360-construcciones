@@ -1,7 +1,5 @@
 "use client";
 
-import { BrandButtonC } from "../ui/BrandButtonC";
-import { button } from "motion/react-client";
 import { useEffect, useRef } from "react";
 export default function HeroVideo() {
   const scrollNext = () => {
