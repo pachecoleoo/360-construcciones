@@ -7,7 +7,7 @@ const STATS = [
   { value: 90000, labelEs: "m² en ejecución", labelEn: "m² under construction" },
   { value: 200000, labelEs: "m² proyectados", labelEn: "m² projected" },
   { value: 12, labelEs: "Obras en ejecución", labelEn: "Ongoing projects" },
-  { value: 400, qualifierEs: "", qualifierEn: "", labelEs: "Empleados", labelEn: "Employees" },
+  { value: 400, labelEs: "Empleados", labelEn: "Employees" },
 ] as const;
 
 export default function AboutStats() {
@@ -79,7 +79,7 @@ function StatBlock({
         lg:py-0
       "
     >
-      {/* Indicador en formato compacto, con calificadores de cifra separados. */}
+      {/* Indicador con prefijo + y diseño adaptable. */}
       <div
         className="
           shrink-0 whitespace-nowrap font-heading font-black leading-none
