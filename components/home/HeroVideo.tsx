@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 export default function HeroVideo() {
   const scrollNext = () => {
     document
@@ -62,7 +63,17 @@ export default function HeroVideo() {
 
       <div className="absolute inset-0 bg-black/40" />
 
-      {/* La marca se muestra en el encabezado global, sin logo central. */}
+      {/* Logo original fijo dentro del hero: se desplaza con la sección. */}
+      <div className="pointer-events-none absolute left-4 top-4 z-20 w-14 sm:left-6 md:left-8 md:top-6 md:w-20">
+        <Image
+          src="/brand/360blanco2.png"
+          alt="360 Construcciones"
+          width={80}
+          height={80}
+          priority
+          className="h-auto w-full object-contain"
+        />
+      </div>
       <button
         onClick={scrollNext}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center text-white/70 hover:text-white transition animate-bounce z-20"
