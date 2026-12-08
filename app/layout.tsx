@@ -7,7 +7,6 @@ import "./globals.css";
 
 import FloatingNavbar from "@/components/FloatingNavbar";
 import FloatingLogo from "@/components/FloatingLogo";
-import HeaderBrand from "@/components/HeaderBrand";
 import SmoothScroll from "@/components/SmoothScroll";
 import {
   LanguageProvider,
@@ -48,7 +47,6 @@ export default async function RootLayout({
             <FloatingNavbar />
           </Suspense>
 
-          <HeaderBrand />
           <SmoothScroll>{children}</SmoothScroll>
 
           <FloatingLogo />
